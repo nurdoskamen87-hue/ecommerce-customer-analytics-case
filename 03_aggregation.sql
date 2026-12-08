@@ -1,0 +1,2 @@
+SELECT order_status,COUNT(*) orders_count,SUM(total_amount) revenue,AVG(total_amount) avg_check FROM orders GROUP BY order_status ORDER BY revenue DESC;
+SELECT customer_id,COUNT(*) order_count,SUM(total_amount) lifetime_spend FROM orders GROUP BY customer_id HAVING COUNT(*)>=2 ORDER BY lifetime_spend DESC;

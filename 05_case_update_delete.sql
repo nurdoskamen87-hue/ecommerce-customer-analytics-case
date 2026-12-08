@@ -1,0 +1,3 @@
+SELECT customer_id,SUM(total_amount) clv_proxy,CASE WHEN SUM(total_amount)>=1000000 THEN 'VIP' WHEN SUM(total_amount)>=300000 THEN 'Active' ELSE 'Standard' END customer_value FROM orders GROUP BY customer_id ORDER BY clv_proxy DESC;
+-- Test data only: UPDATE products SET is_active=FALSE WHERE stock_quantity=0;
+-- Review condition before running DELETE: DELETE FROM customer_activity WHERE activity_date<TIMESTAMP '2025-01-01';

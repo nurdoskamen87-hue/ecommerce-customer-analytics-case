@@ -1,0 +1,2 @@
+SELECT c.customer_id,c.first_name,c.last_name,o.order_id,o.total_amount,p.payment_method,p.payment_status FROM customers c JOIN orders o ON o.customer_id=c.customer_id LEFT JOIN payments p ON p.order_id=o.order_id ORDER BY o.order_date DESC LIMIT 50;
+SELECT p.product_name,cat.category_name,SUM(oi.quantity) units_sold,SUM(oi.line_total) sales FROM products p JOIN categories cat ON cat.category_id=p.category_id JOIN order_items oi ON oi.product_id=p.product_id GROUP BY p.product_id,p.product_name,cat.category_name ORDER BY sales DESC;
